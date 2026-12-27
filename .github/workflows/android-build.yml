@@ -45,7 +45,7 @@ jobs:
             -keystore "$RUNNER_TEMP/recovery-release.jks" \
             -storepass "temporary-store-password" \
             -alias upload \
-            -keypass "temporary-key-password" \
+            -keypass "temporary-store-password" \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Temporary CI, OU=Build, O=Local, L=Unknown, ST=Unknown, C=US"
           keytool -genkeypair -v \
@@ -60,7 +60,7 @@ jobs:
         env:
           KEYSTORE_PATH: ${{ runner.temp }}/recovery-release.jks
           STORE_PASSWORD: temporary-store-password
-          KEY_PASSWORD: temporary-key-password
+          KEY_PASSWORD: temporary-store-password
         run: |
           ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug assembleRelease
 
