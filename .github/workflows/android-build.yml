@@ -1,0 +1,78 @@
+name: Android Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test and build APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-37" "build-tools;36.0.0"
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Create temporary signing keys
+        shell: bash
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/recovery-release.jks" \
+            -storepass "temporary-store-password" \
+            -alias upload \
+            -keypass "temporary-key-password" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Temporary CI, OU=Build, O=Local, L=Unknown, ST=Unknown, C=US"
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug, O=Android, C=US"
+
+      - name: Run unit tests and build debug + signed release APKs
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/recovery-release.jks
+          STORE_PASSWORD: temporary-store-password
+          KEY_PASSWORD: temporary-key-password
+        run: |
+          ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleDebug assembleRelease
+
+      - name: Upload APKs
+        if: always() && success()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Data-recovery-APKs
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14
