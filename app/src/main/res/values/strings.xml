@@ -1,0 +1,116 @@
+<resources>
+    <string name="app_name">FileRestore</string>
+
+    <!-- Navigation -->
+    <string name="nav_scan">Scan</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Categories -->
+    <string name="cat_all">All</string>
+    <string name="cat_photos">Photos</string>
+    <string name="cat_videos">Videos</string>
+    <string name="cat_audio">Audio</string>
+    <string name="cat_documents">Documents</string>
+    <string name="cat_other">Archives &amp; Other</string>
+
+    <!-- Scan screen -->
+    <string name="scan_full_title">Scan All Categories</string>
+    <string name="scan_full_subtitle">System trash, pending media, and added folders</string>
+    <string name="scan_start_all">START FULL SCAN</string>
+    <string name="scan_cancel">CANCEL SCAN</string>
+    <string name="scan_section_categories">Scan By Category</string>
+    <string name="scan_section_sources">Scan Sources</string>
+    <string name="scan_section_last">Last Scan Summary</string>
+    <string name="scan_add_folder">Add Folder</string>
+    <string name="scan_grant_media">Grant Access</string>
+    <string name="scan_media_granted">Media access active</string>
+    <string name="scan_media_partial">Partial photo access (tap to expand)</string>
+    <string name="scan_media_missing">Media access needed to scan system trash</string>
+    <string name="scan_no_folders">No custom folders added yet. Add DCIM, Download, Documents, WhatsApp Media, or SD card to deep scan hidden and orphaned files.</string>
+    <string name="scan_no_history">No scans completed yet.</string>
+    <string name="scan_limit_note">Unrooted Android blocks raw block-level carving after permanent flash erase/TRIM. FileRestore scans real full-resolution system trash, pending media, hidden folders, and orphaned files — never fake thumbnails.</string>
+    <string name="scan_status_running">Scanning…</string>
+    <string name="scan_status_cancelled">Cancelled</string>
+    <string name="scan_status_completed">Completed</string>
+    <string name="scan_view_results">View Results</string>
+    <string name="scan_folder_revoked">Access revoked — re-add or remove</string>
+
+    <!-- Files screen -->
+    <string name="files_search_hint">Search filename or path</string>
+    <string name="files_empty_title">No recoverable files found</string>
+    <string name="files_empty_subtitle">Run a scan from the Scan tab or add a folder via SAF to inspect hidden and trashed files.</string>
+    <string name="files_restore_selected">RESTORE (%1$d)</string>
+    <string name="files_select_all">Select all</string>
+    <string name="files_clear_selection">Clear</string>
+    <string name="files_sort_newest">Newest first</string>
+    <string name="files_sort_largest">Largest first</string>
+    <string name="files_sort_name">Name A–Z</string>
+    <string name="files_sort_source">By source</string>
+    <string name="files_source_all">All sources</string>
+    <string name="files_restore_action">Restore</string>
+    <string name="files_untrash_action">Untrash Original</string>
+    <string name="files_export_copy">Export Copy</string>
+    <string name="files_open_action">Open</string>
+    <string name="files_close_action">Close</string>
+    <string name="files_restored_badge">RESTORED</string>
+    <string name="files_verified_badge">VERIFIED</string>
+    <string name="files_restoring">Restoring %1$d of %2$d…</string>
+
+    <!-- Vault screen -->
+    <string name="vault_tab_recovered">Recovered</string>
+    <string name="vault_tab_safe">Safe Vault</string>
+    <string name="vault_import_button">Protect Files</string>
+    <string name="vault_empty_recovered">No files restored yet. Recovered files will appear here with verification status.</string>
+    <string name="vault_empty_safe">Safe Vault is empty. Import important files to keep full-resolution local backups protected against accidental deletion.</string>
+    <string name="vault_clear_log">Clear Log</string>
+    <string name="vault_delete_confirm_title">Delete from Vault?</string>
+    <string name="vault_delete_confirm_body">This permanently removes the protected copy inside FileRestore. Your original file outside the vault is not affected.</string>
+    <string name="vault_clear_log_title">Clear recovery log?</string>
+    <string name="vault_clear_log_body">This clears the history list only. Your restored files in Gallery/Downloads will remain safe.</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_remove">Remove</string>
+
+    <!-- Settings screen -->
+    <string name="settings_section_filters">Quality &amp; Anti-Thumbnail Filters</string>
+    <string name="settings_exclude_thumbnails">Exclude .thumbnails &amp; cache folders</string>
+    <string name="settings_exclude_thumbnails_desc">Strictly skip low-resolution preview caches so results are real files</string>
+    <string name="settings_verify_signatures">Magic-byte signature check</string>
+    <string name="settings_verify_signatures_desc">Inspect actual file headers and reject empty/corrupt zero-filled files</string>
+    <string name="settings_scan_hidden">Scan hidden dot-folders &amp; .trash</string>
+    <string name="settings_scan_hidden_desc">Traverse .trash, .recycle, and hidden folders inside SAF trees</string>
+    <string name="settings_include_trashed">Include MediaStore trashed media</string>
+    <string name="settings_include_trashed_desc">Recover full-resolution items waiting in Android system trash</string>
+    <string name="settings_include_pending">Include MediaStore pending media</string>
+    <string name="settings_include_pending_desc">Find orphaned unfinished downloads and camera writes</string>
+    <string name="settings_deduplicate">Deduplicate identical files</string>
+    <string name="settings_deduplicate_desc">Use size + SHA-256 fingerprint to hide exact duplicates</string>
+    <string name="settings_include_library">Include existing accessible media</string>
+    <string name="settings_include_library_desc">Also list intact media visible in MediaStore (off by default to show only trashed, pending, and folder-scanned files)</string>
+    <string name="settings_min_size">Minimum file size (KB)</string>
+    <string name="settings_min_resolution">Minimum image dimension (px)</string>
+    <string name="settings_section_export">Restore Destination</string>
+    <string name="settings_export_default">Default system folders (Pictures/Movies/Music/Download)</string>
+    <string name="settings_export_pick">Choose Custom Folder</string>
+    <string name="settings_export_reset">Use Default</string>
+    <string name="settings_section_data">History &amp; Cache</string>
+    <string name="settings_clear_scan_history">Clear scan history</string>
+    <string name="settings_clear_thumb_cache">Clear preview memory cache</string>
+    <string name="settings_section_limits">How Android Recovery Works</string>
+    <string name="settings_limits_body">1. System Trash &amp; Pending: Real full-resolution originals restored directly via Android MediaStore.\n\n2. Deep Folder Scan (SAF): Recursively inspects user-granted folders including hidden .trash, .recycle, orphaned files, and files with broken/missing extensions.\n\n3. Safe Vault: App-private local backups immune to accidental gallery deletion.\n\n4. OS Limit: On unrooted Android 10+, once a file is permanently purged from Trash and trimmed by flash storage encryption, no app can carve raw erased blocks. FileRestore never fakes results with thumbnails.</string>
+    <string name="settings_version_info">Offline utility · Zero cloud uploads · No ads</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_file_preview">File preview</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_search">Search</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_toggle_view">Switch list or grid view</string>
+    <string name="cd_remove_folder">Remove folder</string>
+    <string name="cd_restore_file">Restore file</string>
+    <string name="cd_open_file">Open file</string>
+    <string name="cd_select_file">Select file</string>
+</resources>

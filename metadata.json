@@ -1,0 +1,6 @@
+{
+  "name": "FileRestore",
+  "description": "Flat, offline Android data recovery and safe vault utility with magic-byte verification, MediaStore trash recovery, and deep folder scanning.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
